@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Motivation Pro - Dr Mayis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#0a0a1a,#1a1a2e,#16213e);color:#e2e8f0;min-height:100vh;overflow-x:hidden}
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:rgba(0,245,160,0.3);border-radius:10px}
+    .app{max-width:900px;margin:0 auto;padding:16px 16px 100px}
+    .header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;margin-bottom:8px;flex-wrap:wrap;gap:10px}
+    .header h1{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,#00f5a0,#00d9f5);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .header-right{display:flex;align-items:center;gap:10px}
+    .motivation-quote{text-align:center;font-size:0.9rem;color:#94a3b8;font-style:italic;padding:8px 16px;margin-bottom:20px;background:rgba(255,255,255,0.03);border-radius:12px;border:1px solid rgba(255,255,255,0.05)}
+    .streak-badge{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(255,165,0,0.15),rgba(255,69,0,0.15));border:1px solid rgba(255,165,0,0.3);padding:8px 16px;border-radius:50px;font-weight:700;font-size:0.95rem;animation:pulse-glow 2s infinite}
+    .rest-badge{display:flex;align-items:center;gap:6px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);padding:8px 14px;border-radius:50px;font-weight:700;font-size:0.9rem}
+    @keyframes pulse-glow{0%,100%{box-shadow:0 0 5px rgba(255,165,0,0.2)}50%{box-shadow:0 0 20px rgba(255,165,0,0.4)}}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid .full{grid-column:1/-1}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}}
+    .card{background:rgba(255,255,255,0.04);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:20px;transition:all 0.3s;position:relative;overflow:hidden}
+    .card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,245,160,0.3),transparent)}
+    .card:hover{border-color:rgba(0,245,160,0.2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.3)}
+    .card-title{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.5);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+    .timer-card{display:flex;flex-direction:column;align-items:center;padding:30px 20px}
+    .timer-ring-container{position:relative;width:220px;height:220px;margin-bottom:20px}
+    .timer-ring{transform:rotate(-90deg)}.timer-ring-bg{fill:none;stroke:rgba(255,255,255,0.06);stroke-width:8}
+    .timer-ring-progress{fill:none;stroke:url(#timerGrad);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 0.5s}
+    .timer-display{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+    .timer-display .time{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .timer-display .mode-label{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;margin-top:4px}
+    .mode-work{color:#00f5a0}.mode-break{color:#f59e0b}
+    .timer-controls{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;justify-content:center}
+    .pomodoro-toggle{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,0.06);padding:6px 14px;border-radius:50px;font-size:0.8rem;color:#94a3b8}
+    .pomodoro-toggle label{cursor:pointer;display:flex;align-items:center;gap:6px}
+    .toggle-switch{width:36px;height:20px;background:rgba(255,255,255,0.1);border-radius:20px;position:relative;cursor:pointer;transition:background 0.3s}
+    .toggle-switch.active{background:rgba(0,245,160,0.4)}
+    .toggle-switch::after{content:'';position:absolute;width:16px;height:16px;background:white;border-radius:50%;top:2px;left:2px;transition:transform 0.3s}
+    .toggle-switch.active::after{transform:translateX(16px)}
+    .pomo-info{display:flex;gap:16px;font-size:0.8rem;color:#64748b;margin-top:8px}
+    .btn{border:none;padding:10px 20px;border-radius:12px;font-family:'Inter',sans-serif;font-weight:600;font-size:0.85rem;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px}
+    .btn:active{transform:scale(0.95)}
+    .btn-primary{background:linear-gradient(135deg,#00f5a0,#00d9f5);color:#0a0a1a}
+    .btn-primary:hover{box-shadow:0 4px 20px rgba(0,245,160,0.3);transform:translateY(-1px)}
+    .btn-danger{background:rgba(239,68,68,0.2);color:#f87171;border:1px solid rgba(239,68,68,0.2)}
+    .btn-secondary{background:rgba(255,255,255,0.08);color:#94a3b8;border:1px solid rgba(255,255,255,0.1)}
+    .btn-secondary:hover{background:rgba(255,255,255,0.12);color:#e2e8f0}
+    .btn-sm{padding:6px 12px;font-size:0.75rem;border-radius:8px}
+    .btn-icon{width:36px;height:36px;padding:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+    .btn-purple{background:rgba(139,92,246,0.2);color:#a78bfa;border:1px solid rgba(139,92,246,0.3)}
+    .btn-purple:hover{background:rgba(139,92,246,0.3)}
+    .progress-container{background:rgba(255,255,255,0.06);height:8px;border-radius:10px;overflow:hidden;margin-top:10px}
+    .progress-bar{height:100%;border-radius:10px;transition:width 0.5s;position:relative;overflow:hidden}
+    .progress-bar::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);animation:shimmer 2s infinite}
+    @keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+    .progress-green{background:linear-gradient(90deg,#00f5a0,#00d9f5)}
+    .progress-amber{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+    .stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+    .stat-label{font-size:0.85rem;color:#64748b}.stat-value{font-size:1.1rem;font-weight:700}
+    .coin-item{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.04);padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,0.06);margin-bottom:8px}
+    .coin-left{display:flex;align-items:center;gap:10px}
+    .reward-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.04);padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,0.06);margin-bottom:10px;transition:all 0.2s}
+    .reward-item:hover{background:rgba(255,255,255,0.07)}
+    .reward-info{flex:1}.reward-name{font-weight:600}.reward-cost{font-size:0.8rem;color:#64748b;margin-top:2px}
+    .reward-message{text-align:center;padding:12px;background:linear-gradient(135deg,rgba(0,245,160,0.1),rgba(0,217,245,0.1));border-radius:12px;margin-top:10px;font-weight:600;color:#00f5a0}
+    .input-field,.task-input-row input,.task-input-row select,.history-select{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);color:#e2e8f0;font-family:'Inter',sans-serif;font-size:0.85rem;outline:none}
+    .input-field:focus,.task-input-row input:focus{border-color:rgba(0,245,160,0.4)}
+    .input-field::placeholder,.task-input-row input::placeholder{color:#475569}
+    .task-input-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+    .task-input-row input[type="text"]{flex:1;min-width:120px}
+    .task-input-row input[type="number"],.input-field[type="number"]{width:80px}
+    .task-input-row select{width:100px}
+    .task-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s}
+    .task-item:hover{background:rgba(255,255,255,0.07)}
+    .task-item.done{opacity:0.5}.task-item.done .task-text{text-decoration:line-through}
+    .task-check{width:22px;height:22px;border-radius:8px;border:2px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;flex-shrink:0;font-size:0.7rem}
+    .task-check.checked{background:linear-gradient(135deg,#00f5a0,#00d9f5);border-color:transparent;color:#0a0a1a}
+    .task-text{flex:1;font-size:0.9rem}
+    .task-xp{font-size:0.75rem;font-weight:700;color:#00f5a0;background:rgba(0,245,160,0.1);padding:3px 8px;border-radius:6px}
+    .task-priority{font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase}
+    .priority-high{background:rgba(239,68,68,0.15);color:#f87171}
+    .priority-medium{background:rgba(245,158,11,0.15);color:#fbbf24}
+    .priority-low{background:rgba(0,245,160,0.1);color:#00f5a0}
+    .history-select{width:100%;margin-bottom:12px}
+    .history-item{display:flex;justify-content:space-between;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.04);margin-bottom:6px;font-size:0.85rem}
+    .analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .analysis-item{background:rgba(255,255,255,0.04);padding:14px;border-radius:14px;text-align:center;border:1px solid rgba(255,255,255,0.06)}
+    .analysis-value{font-size:1.5rem;font-weight:800;margin-bottom:4px}
+    .analysis-label{font-size:0.7rem;color:#64748b;text-transform:uppercase;letter-spacing:1px}
+    .rank-display{text-align:center;margin-bottom:12px;padding:16px;background:rgba(255,255,255,0.03);border-radius:16px}
+    .rank-icon{font-size:3rem;margin-bottom:4px}.rank-name{font-size:1rem;font-weight:800;margin-bottom:4px}
+    .rank-stars{font-size:1.2rem;letter-spacing:4px}
+    .cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .cal-title{font-size:1rem;font-weight:700}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .cal-day-label{text-align:center;font-size:0.65rem;color:#475569;font-weight:600;padding:4px 0}
+    .cal-cell{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:600;cursor:pointer;transition:all 0.2s;position:relative}
+    .cal-cell:hover{transform:scale(1.15);z-index:2}
+    .cal-empty{background:transparent;cursor:default}.cal-0{background:rgba(255,255,255,0.04);color:#475569}
+    .cal-1{background:rgba(0,245,160,0.15);color:#6ee7b7}.cal-2{background:rgba(0,245,160,0.3);color:#34d399}
+    .cal-3{background:rgba(0,245,160,0.5);color:#10b981}.cal-4{background:rgba(0,245,160,0.75);color:#064e3b}
+    .cal-legend{display:flex;align-items:center;gap:6px;margin-top:12px;justify-content:center;font-size:0.7rem;color:#64748b}
+    .cal-legend-box{width:14px;height:14px;border-radius:3px}
+    .rest-card-purple{border-color:rgba(139,92,246,0.2)}
+    .rest-card-purple::before{background:linear-gradient(90deg,transparent,rgba(139,92,246,0.4),transparent)}
+    .rest-timer{font-size:2rem;font-weight:800;text-align:center;color:#a78bfa;margin:16px 0;font-variant-numeric:tabular-nums}
+    .rest-history-item{font-size:0.8rem;color:#94a3b8;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+    .manual-xp-row{display:flex;gap:8px;margin-top:12px;align-items:center}
+    .toast{position:fixed;top:20px;right:20px;background:rgba(0,245,160,0.15);border:1px solid rgba(0,245,160,0.3);backdrop-filter:blur(20px);padding:14px 20px;border-radius:14px;font-weight:600;font-size:0.9rem;z-index:1000;animation:slideIn 0.3s ease,fadeOut 0.3s ease 2.7s forwards}
+    @keyframes slideIn{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeOut{to{opacity:0;transform:translateY(-10px)}}
+    .level-up-overlay,.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:2000;animation:fadeIn 0.3s}
+    .level-up-content{text-align:center;animation:scaleIn 0.5s ease}
+    .level-up-content .rank-big{font-size:5rem;margin-bottom:10px;animation:bounce 0.6s ease}
+    .level-up-content .text{font-size:2rem;font-weight:800;background:linear-gradient(135deg,#00f5a0,#00d9f5);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .level-up-content .sub{font-size:1rem;color:#94a3b8;margin-top:8px}
+    .level-up-content .tier-name{font-size:1.4rem;font-weight:800;margin-top:8px;animation:fadeIn 0.5s 0.3s both}
+    @keyframes scaleIn{from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}}
+    @keyframes bounce{0%{transform:scale(0)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+    .confetti{position:fixed;top:-10px;width:10px;height:10px;z-index:2001;animation:confettiFall linear forwards;border-radius:2px}
+    @keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+    .sound-toggle{cursor:pointer;font-size:1.2rem;opacity:0.5;transition:opacity 0.2s}
+    .sound-toggle:hover,.sound-toggle.active{opacity:1}
+    .streak-earned{color:#00f5a0;font-size:0.8rem;font-weight:600;margin-top:6px}
+    .data-buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .modal-content{background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:24px;max-width:420px;width:90%;max-height:80vh;overflow-y:auto;animation:scaleIn 0.3s ease}
+    .modal-header{font-size:1.1rem;font-weight:800;margin-bottom:16px;text-align:center}
+    .modal-session{display:flex;justify-content:space-between;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.04);margin-bottom:6px;font-size:0.85rem}
+    .modal-total{text-align:center;font-size:1.3rem;font-weight:800;color:#00f5a0;margin:12px 0}
+    .summary-task{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.04);margin-bottom:6px;font-size:0.85rem}
+    .summary-task .icon{font-size:1rem}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>Xoş gəldin, Dr Mayis</h1>
+      <div class="header-right">
+        <span class="sound-toggle active" id="soundToggle" onclick="toggleSound()">🔊</span>
+        <div class="rest-badge">🛏️ <span id="restBadgeCount">0</span></div>
+        <div class="streak-badge">🔥 <span id="streakCount">0</span> gün</div>
+      </div>
+    </div>
+    <div class="motivation-quote" id="motivationQuote"></div>
+    <div class="grid">
+      <div class="card timer-card full">
+        <div class="card-title">⏱ ZAMANLAYICI</div>
+        <div class="timer-ring-container">
+          <svg class="timer-ring" width="220" height="220" viewBox="0 0 220 220">
+            <defs><linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f5a0"/><stop offset="100%" stop-color="#00d9f5"/></linearGradient></defs>
+            <circle class="timer-ring-bg" cx="110" cy="110" r="95"/>
+            <circle class="timer-ring-progress" id="timerProgress" cx="110" cy="110" r="95" stroke-dasharray="596.9" stroke-dashoffset="596.9"/>
+          </svg>
+          <div class="timer-display">
+            <div class="time" id="timerDisplay">00:00</div>
+            <div class="mode-label mode-work" id="timerMode">HAZIR</div>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" onclick="startTimer()">▶ Başla</button>
+          <button class="btn btn-secondary" onclick="pauseTimer()">⏸ Duraklat</button>
+          <button class="btn btn-danger" onclick="stopTimer()">⏹ Bitir</button>
+        </div>
+        <div class="pomodoro-toggle"><label>🍅 Pomodoro <div class="toggle-switch" id="pomoToggle" onclick="togglePomodoro()"></div></label></div>
+        <div class="pomo-info" id="pomoInfo" style="display:none"><span>🍅 <strong id="pomoCount">0</strong>/4</span><span id="pomoModeText"></span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🔥 SEVİYE</div>
+        <div id="rankDisplay" class="rank-display"></div>
+        <div class="stat-row"><span class="stat-label">XP</span><span class="stat-value" style="color:#00d9f5"><span id="levelXpDisplay">0</span>/<span id="levelXpMax">200</span></span></div>
+        <div class="progress-container"><div class="progress-bar progress-green" id="levelBar" style="width:0%"></div></div>
+        <div class="manual-xp-row">
+          <input class="input-field" type="number" id="manualXpInput" placeholder="XP" min="1" style="flex:1">
+          <button class="btn btn-sm btn-secondary" onclick="addManualXp()">+ Manuel XP</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 GÜNLÜK HEDEF</div>
+        <div class="stat-row"><span class="stat-label">Günlük XP</span><span class="stat-value" style="color:#f59e0b"><span id="dailyXpDisplay">0</span>/300</span></div>
+        <div class="progress-container"><div class="progress-bar progress-amber" id="dailyBar" style="width:0%"></div></div>
+        <div style="margin-top:10px;font-size:0.75rem;color:#64748b">✨ Hedefe ulaşınca <strong style="color:#f59e0b">+%20 bonus XP</strong> + streak!</div>
+        <div id="streakEarnedMsg"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">💰 ÖDÜLLER</div>
+        <div class="coin-item">
+          <div class="coin-left"><span style="font-size:1.5rem">💰</span><span style="color:#94a3b8">Coin</span></div>
+          <span style="font-size:1.3rem;font-weight:800" id="coinDisplay">0</span>
+        </div>
+        <div style="margin:8px 0 12px;font-size:0.7rem;color:#475569;text-align:center">1 dakika = 3 coin</div>
+        <div class="reward-item"><span style="font-size:2rem">🚬</span><div class="reward-info"><div class="reward-name">Sigara Molası</div><div class="reward-cost">60 Coin</div></div><button class="btn btn-primary btn-sm" onclick="redeem('cig',60)">Al</button></div>
+        <div class="reward-item"><span style="font-size:2rem">🍵</span><div class="reward-info"><div class="reward-name">Çay Molası</div><div class="reward-cost">100 Coin</div></div><button class="btn btn-primary btn-sm" onclick="redeem('tea',100)">Al</button></div>
+        <div class="reward-item"><span style="font-size:2rem">☕</span><div class="reward-info"><div class="reward-name">Kahve Molası</div><div class="reward-cost">150 Coin</div></div><button class="btn btn-primary btn-sm" onclick="redeem('coffee',150)">Al</button></div>
+        <div id="customRewardsList"></div>
+        <div class="task-input-row" style="margin-top:12px">
+          <input type="text" id="rewardEmoji" placeholder="😊" style="width:50px;text-align:center">
+          <input type="text" id="rewardName" placeholder="Ödül adı..." style="flex:1;min-width:80px">
+          <input type="number" id="rewardCost" placeholder="Coin" min="1" style="width:70px">
+          <button class="btn btn-primary btn-sm" onclick="addCustomReward()">+</button>
+        </div>
+        <div id="rewardMessage"></div>
+      </div>
+      <div class="card rest-card-purple full">
+        <div class="card-title">🛏️ DİNLENME GÜNÜ</div>
+        <div id="restDayContent"></div>
+      </div>
+      <div class="card full">
+        <div class="card-title">📌 GÖREVLER</div>
+        <div class="task-input-row">
+          <input type="text" id="taskText" placeholder="Görev adı...">
+          <input type="number" id="taskXp" placeholder="XP" min="1">
+          <select id="taskPriority"><option value="medium">Orta</option><option value="high">Yüksek</option><option value="low">Düşük</option></select>
+          <button class="btn btn-primary btn-sm" onclick="addTask()">+ Ekle</button>
+        </div>
+        <div id="taskList"></div>
+      </div>
+      <div class="card full">
+        <div class="card-title">📅 TAKVİM</div>
+        <div class="cal-header"><button class="btn btn-sm btn-secondary" onclick="calPrev()">←</button><span class="cal-title" id="calTitle"></span><button class="btn btn-sm btn-secondary" onclick="calNext()">→</button></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend"><span>Az</span><div class="cal-legend-box" style="background:rgba(255,255,255,0.04)"></div><div class="cal-legend-box" style="background:rgba(0,245,160,0.15)"></div><div class="cal-legend-box" style="background:rgba(0,245,160,0.3)"></div><div class="cal-legend-box" style="background:rgba(0,245,160,0.5)"></div><div class="cal-legend-box" style="background:rgba(0,245,160,0.75)"></div><span>Çok</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📜 GEÇMİŞ</div>
+        <select class="history-select" id="historySelect" onchange="renderHistory()"></select>
+        <div id="historyList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 ANALİZ</div>
+        <div class="analysis-grid" id="analysisGrid"></div>
+      </div>
+      <div class="card full">
+        <div class="card-title">💾 VERİ YÖNETİMİ</div>
+        <div class="data-buttons">
+          <button class="btn btn-primary" onclick="exportData()">📤 Dışa Aktar</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📥 İçe Aktar</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="level-up-overlay" id="levelUpOverlay" style="display:none" onclick="closeLevelUp()">
+    <div class="level-up-content">
+      <div class="rank-big" id="lvlUpIcon">🎉</div>
+      <div class="text">SEVİYE ATLADI!</div>
+      <div class="sub">Seviye <span id="newLevelDisplay">0</span></div>
+      <div class="tier-name" id="lvlUpTier"></div>
+      <div class="sub" style="color:#a78bfa;margin-top:4px">+1 Dinlenme Günü</div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="calModal" style="display:none" onclick="closeCalModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header" id="calModalTitle">📅</div>
+      <div id="calModalBody"></div>
+      <button class="btn btn-secondary" onclick="closeCalModal()" style="margin-top:16px;width:100%">Kapat</button>
+    </div>
+  </div>
+  <div class="modal-overlay" id="daySummaryModal" style="display:none" onclick="closeDaySummary()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">📋 Dünün Özeti</div>
+      <div id="daySummaryBody"></div>
+      <button class="btn btn-primary" onclick="closeDaySummary()" style="margin-top:16px;width:100%">Tamam</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
